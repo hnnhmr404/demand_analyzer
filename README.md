@@ -37,3 +37,10 @@ python analyze_chat.py
 
 - Ignored phrases: Edit `IGNORED_TEXTS` at the top of the script to add or remove exact normalized status strings.
 - Dormant vs. active days: `compute_avg_per_hour()` divides by every occurrence of each weekday across `min(dt)` to `max(dt)`. If your group had long inactive stretches and you prefer averages over only days with at least one message, switch the denominator to unique `(date, day)` counts.
+
+## Known Issues & Limitations
+
+- Duplicate / re-posted requests: Students who cannot get a driver often send the same request multiple times (or bump it), which is not deduplicated and can inflate demand counts.
+- Exact-phrase-only filtering: `"found"` and `"still looking"` only catch normalized exact matches. Variations like `"found one"`, `"nvm got a grab"`, `"cancelled"`, or Malay/mixed phrasing (e.g., `"dah dapat"`) still get counted.
+- All messages treated as ride requests: Driver replies (`"pm"`, `"on the way"`, `"open"`) and general chat are counted alongside actual passenger requests.
+- Calendar-span averaging vs. real availability: Dividing by every weekday in `[min_date, max_date]` assumes the group was active and relevant the entire time: exam weeks, holidays, or a newly created group can skew averages down.
